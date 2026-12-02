@@ -1042,6 +1042,28 @@
 <script src="/vo/js/vendor/lenis-1.3.4.min.js"></script>
 <script src="./afm.js?v=20261124a"></script>
 <script src="./afm-story.js?v=4"></script>
+<script>
+  /* Header scroll hide/show, same as /tr/afm/ and /el/faq/ */
+  (function () {
+    let lastScroll = 0;
+    const header = document.querySelector('#site-header');
+    const scrollThreshold = 100;
+    if (!header) return;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll <= scrollThreshold) {
+        header.style.transform = 'translateY(0)'; document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 'px');
+        return;
+      }
+      if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+        header.style.transform = 'translateY(-100%)'; document.documentElement.style.setProperty('--header-offset', '0px');
+      } else if (currentScroll < lastScroll) {
+        header.style.transform = 'translateY(0)'; document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 'px');
+      }
+      lastScroll = currentScroll;
+    });
+  })();
+</script>
 </body>
 </html>
 

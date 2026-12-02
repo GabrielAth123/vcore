@@ -1,0 +1,516 @@
+/* =========================================================
+   VCORE app view (phones only). Every rule is scoped under
+   html.view-app, which the head script sets before first paint.
+   Desktop and the classic responsive view never match these rules.
+   ========================================================= */
+
+html.view-app {
+  --app-bg: var(--color-secondary);
+  --app-card: #fff;
+  --app-line: rgba(169, 153, 133, 0.45);
+  --app-ink: var(--color-primary);
+  --app-ink-soft: #4E5668;
+  --app-header-height: 56px;
+  --app-bar-height: calc(64px + env(safe-area-inset-bottom, 0px));
+  --app-left: max(1rem, env(safe-area-inset-left, 0px));
+  --app-right: max(1rem, env(safe-area-inset-right, 0px));
+  --fs-base: 1rem;
+  --fs-sm: 1rem;
+  overflow-x: clip;
+  scroll-padding: calc(var(--app-header-height) + 8px) 0 var(--app-bar-height);
+  scroll-behavior: auto;
+}
+
+html.view-app body {
+  overflow-x: clip;
+  padding-bottom: var(--app-bar-height);
+  background: var(--app-bg);
+  font: 1rem/1.5 var(--font-base);
+}
+
+/* Lock page scroll on the viewport while the menu is open, so the sticky header stays put. */
+html.view-app:has(body.nav-open) { overflow: hidden; }
+html.view-app body.nav-open { overflow: clip; }
+
+html.view-app :is(a[href], button, input, textarea, label[for]) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html.view-app :is(main, footer, .cookie-banner) :is(p, li, small, label, input, textarea),
+html.view-app .cookie-text,
+html.view-app .card-back p { font-size: max(16px, 1rem); }
+
+html.view-app :focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+html.view-app #site-header {
+  height: var(--app-header-height);
+  overflow: visible;
+  border: 0;
+  border-bottom: 1px solid rgba(var(--light-rgb), 0.09);
+  background: rgba(27, 25, 24, 0.97);
+  transform: none;
+  will-change: auto;
+  transition: none;
+  backdrop-filter: none;
+  backface-visibility: visible;
+}
+html.view-app #site-header .header-inner {
+  height: 100%;
+  min-height: 0;
+  padding-inline: var(--app-left) var(--app-right);
+}
+/* Same dark header and white logo as the rest of the site. */
+html.view-app .logo { display: flex; align-items: center; }
+html.view-app #site-header .logo > img { width: auto; height: 34px; }
+html.view-app .hamburger { border-color: rgba(var(--light-rgb), 0.35); }
+html.view-app .hamburger span { background: var(--color-secondary); }
+
+html.view-app .app-lang { display: block; position: relative; margin-inline: auto .5rem; }
+html.view-app .app-lang summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .875rem;
+  border: 1px solid rgba(var(--light-rgb), 0.35);
+  border-radius: 999px;
+  color: var(--color-secondary);
+  font: 600 1rem/1 var(--font-base);
+  list-style: none;
+  cursor: pointer;
+}
+html.view-app .app-lang summary::-webkit-details-marker { display: none; }
+html.view-app .app-lang summary::after { content: "\25BE"; margin-inline-start: .25rem; font-size: .8rem; }
+html.view-app .app-lang nav {
+  position: absolute;
+  top: calc(100% + .375rem);
+  right: 0;
+  z-index: 1001;
+  display: grid;
+  min-width: 11rem;
+  padding: .375rem;
+  border: 1px solid var(--app-line);
+  border-radius: .75rem;
+  background: var(--app-card);
+  box-shadow: var(--shadow-md);
+}
+html.view-app .app-lang nav a { display: flex; align-items: center; padding: 0 .75rem; color: var(--app-ink); font: 500 1rem/1.2 var(--font-base); text-decoration: none; }
+html.view-app .app-lang nav a[aria-current] { font-weight: 700; }
+
+/* ---------- Menu (light, like the approved mockup) ---------- */
+html.view-app #mobile-nav {
+  inset: var(--app-header-height) 0 auto;
+  height: calc(100vh - var(--app-header-height));
+  height: calc(100dvh - var(--app-header-height));
+  padding: .5rem var(--app-right) 1.5rem var(--app-left);
+  background: var(--app-bg);
+  transition: none;
+}
+html.view-app #mobile-nav > ul > li { border-bottom: 1px solid var(--app-line); }
+html.view-app #mobile-nav > ul > li > :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  color: var(--app-ink);
+  font: 600 1.0625rem/1.2 var(--font-base);
+}
+html.view-app #mobile-nav > ul > li > a::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border: solid var(--color-accent);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+html.view-app #mobile-nav .mobile-subnav a { color: var(--app-ink-soft); font-size: 1rem; }
+html.view-app #mobile-nav .mobile-nav-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  border-radius: .75rem;
+  background: var(--color-gold);
+  color: var(--app-ink);
+  font: 700 1rem/1 var(--font-base);
+}
+html.view-app #mobile-nav [data-view="classic"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: .75rem;
+  border: 1px solid var(--app-ink);
+  border-radius: .75rem;
+  background: transparent;
+  color: var(--app-ink);
+  font: 700 1rem/1 var(--font-base);
+}
+html.view-app #mobile-nav .mobile-lang h3 { color: var(--color-accent); }
+html.view-app #mobile-nav .mobile-lang-chips a {
+  border-color: var(--color-taupe);
+  background: transparent;
+  color: var(--app-ink);
+  font-size: 1rem;
+}
+html.view-app #mobile-nav .mobile-lang-chips a[aria-current] { border-color: var(--app-ink); background: var(--app-ink); color: var(--color-gold); }
+html.view-app #mobile-nav .mobile-contact,
+html.view-app #mobile-nav .mobile-contact a { color: var(--app-ink-soft); font-size: 1rem; }
+
+/* ---------- Hero (compact) ---------- */
+html.view-app #hero {
+  min-height: 0;
+  height: auto;
+  padding: 1.75rem 0 1.5rem;
+}
+html.view-app #hero .hero-content {
+  width: 100%;
+  padding-inline: var(--app-left) var(--app-right);
+  gap: .625rem;
+}
+html.view-app #hero .hero-slogan { font-size: clamp(1.75rem, 7.5vw, 2.4rem); line-height: 1.05; margin: 0; }
+html.view-app #hero .hero-title { font-size: 1.35rem; line-height: 1.2; margin: 0; }
+html.view-app #hero .hero-title + p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+html.view-app #hero .hero-title + p ~ p:not(.hero-slogan) { display: none; }
+html.view-app #hero :is(.hero-cta, .hero-rating) { margin: 0; }
+html.view-app #hero .hero-rating { align-items: flex-start; gap: 0; }
+html.view-app #hero :is(.btn, .hero-rating-score, .hero-rating-row span, .hero-rating-place) { font-size: 1rem; }
+html.view-app #hero .btn { min-height: 48px; border-radius: .75rem; }
+
+/* ---------- Quick services (first group) ---------- */
+html.view-app #quick-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: .625rem;
+  padding: 1.25rem var(--app-right) 1.25rem var(--app-left);
+  background: var(--app-bg);
+  color: var(--app-ink);
+}
+html.view-app #quick-services .quick-title {
+  grid-column: 1 / -1;
+  margin: 0 0 .25rem;
+  color: var(--app-ink);
+  font: 600 1.6rem/1.15 var(--font-heading);
+}
+html.view-app .quick-card {
+  min-width: 0;
+  background: var(--app-card);
+  border: 1px solid var(--app-line);
+  border-radius: .875rem;
+  box-shadow: var(--shadow-sm);
+}
+html.view-app .quick-card:has([aria-expanded="true"]) { grid-column: 1 / -1; border-color: var(--color-accent); }
+html.view-app .quick-card > button {
+  display: grid;
+  align-content: start;
+  gap: .625rem;
+  width: 100%;
+  height: 100%;
+  padding: .875rem;
+  background: transparent;
+  border: 0;
+  text-align: start;
+  color: inherit;
+  font: 700 1rem/1.25 var(--font-base);
+}
+html.view-app .quick-card > button[aria-expanded="true"] { height: auto; }
+html.view-app .quick-card i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: .625rem;
+  background: var(--app-ink);
+  color: var(--color-gold);
+  font-size: 1.125rem;
+}
+html.view-app .quick-card > div { display: grid; grid-template-columns: 1fr 1.4fr; gap: .5rem; padding: 0 .875rem .875rem; }
+html.view-app .quick-card > div[hidden] { display: none; }
+html.view-app .quick-card p { grid-column: 1 / -1; margin: 0 0 .25rem; color: var(--app-ink-soft); line-height: 1.55; }
+html.view-app .quick-card > div > a,
+html.view-app .quick-card [data-service] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 .75rem;
+  border-radius: .75rem;
+  font: 700 1rem/1.2 var(--font-base);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+html.view-app .quick-card > div > a { border: 1px solid var(--app-ink); color: var(--app-ink); }
+html.view-app .quick-card [data-service] { border: 0; background: var(--color-gold); color: var(--app-ink); }
+
+/* ---------- Reviews: carousel hidden in the app view (owner's decision), rating badges stay ---------- */
+html.view-app .testimonials { display: none; }
+html.view-app .reviews-wrapper { margin-block: 1rem .5rem; padding-inline: var(--app-left) var(--app-right); }
+html.view-app :is(.reviewer-location, .review-badge-rating, .review-badge-count),
+html.view-app .review-badge span { font-size: 1rem; }
+html.view-app .review-badge { transform: none; min-height: 44px; }
+
+/* ---------- Collapsible sections as white accordion cards ---------- */
+html.view-app :is(#intro, #business-support, #virtual-office, #why-choose, #journey):not(.details-open) {
+  min-height: 0;
+  padding: .3125rem 0;
+  background: var(--app-bg);
+}
+html.view-app :is(#intro, #business-support, #virtual-office, #why-choose, #journey, #services) > .section-inner {
+  width: auto;
+  max-width: none;
+  margin-inline: var(--app-left) var(--app-right);
+  padding-inline: 0;
+}
+html.view-app section:has(.section-toggle) .section-header { max-width: none; }
+html.view-app #intro:not(.details-open) { background-image: none; }
+html.view-app #intro:not(.details-open)::before,
+html.view-app .shared-bg-wrapper:not(:has(.details-open))::before,
+html.view-app .shared-bg-wrapper:not(:has(.details-open))::after { display: none; }
+html.view-app .shared-bg-wrapper:not(:has(.details-open)) { background: var(--app-bg); }
+
+html.view-app section:has(.section-toggle) .section-header {
+  position: relative;
+  margin: 0;
+  padding: .875rem 3rem .875rem 1rem;
+  border: 1px solid var(--app-line);
+  border-radius: .875rem;
+  background: var(--app-card);
+  text-align: start;
+}
+html.view-app section:not(.details-open) > .section-inner > [data-section-detail],
+html.view-app section:not(.details-open):has(.section-toggle) .section-header p { display: none; }
+html.view-app section:has(.section-toggle) .section-header h2 {
+  margin: 0;
+  color: var(--app-ink);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-align: start;
+}
+html.view-app section:has(.section-toggle) .section-header h2 .char { color: var(--app-ink); }
+html.view-app section.details-open .section-header p { margin: .5rem 0 0; color: var(--app-ink-soft); text-align: start; }
+html.view-app .section-toggle {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+}
+html.view-app .section-toggle::after {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  right: 1.125rem;
+  width: .55rem;
+  height: .55rem;
+  border: solid var(--color-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+html.view-app .section-toggle[aria-expanded="true"]::after { top: 1.6rem; transform: rotate(225deg); }
+html.view-app section.details-open > .section-inner > [data-section-detail] { margin-top: 1rem; }
+html.view-app :is(.compare-column, .compare-vs, .challenge-card, .timeline-item, .speech-bubble) {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* ---------- Sections the owner removed from the app view ---------- */
+html.view-app #why-choose,
+html.view-app #faq .video-container { display: none; }
+html.view-app #faq { min-height: 0; padding-block: 1.5rem; }
+
+/* ---------- Services (all nine, second group) ---------- */
+html.view-app #services { min-height: 0; padding: 1.5rem 0 1rem; background: var(--app-bg); }
+html.view-app #services .section-header { max-width: none; text-align: start; }
+html.view-app #services .section-header :is(div, h2) { margin-inline: 0; }
+html.view-app #services .services-bg { display: none; }
+html.view-app #services .section-header :is(h2, p) { color: var(--app-ink); text-align: start; }
+html.view-app #services .section-header h2 .char { color: var(--app-ink); }
+html.view-app #services .section-header p { color: var(--app-ink-soft); }
+html.view-app #services .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: .625rem; padding: 0; }
+html.view-app #services .service-card { opacity: 1; height: auto; min-height: 0; perspective: none; }
+html.view-app #services .service-card:has([aria-expanded="true"]) { grid-column: 1 / -1; }
+html.view-app #services .service-card::before { display: none; }
+html.view-app #services .card-inner {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--app-line);
+  border-radius: .875rem;
+  background: var(--app-card);
+  box-shadow: var(--shadow-sm);
+  transform: none;
+  transform-style: flat;
+  transition: none;
+}
+html.view-app #services :is(.card-front, .card-back) {
+  position: relative;
+  inset: auto;
+  padding: .875rem;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  transform-style: flat;
+  text-align: start;
+}
+html.view-app #services .card-front { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .625rem; }
+html.view-app #services .service-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: .625rem;
+  background: var(--app-ink);
+  transform: none;
+}
+html.view-app #services .service-icon i { color: var(--color-gold); font-size: 1.125rem; }
+html.view-app #services .card-front h3 { margin: 0; padding: 0; color: var(--app-ink); font: 700 1rem/1.25 var(--font-base); transform: none; }
+html.view-app #services .service-toggle {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+html.view-app #services .card-back { display: none; padding-top: 0; }
+html.view-app #services .service-card:has([aria-expanded="true"]) .card-back { display: block; }
+html.view-app #services .card-back p { margin: 0; max-width: none; color: var(--app-ink-soft); transform: none; }
+
+/* ---------- Contact (light form) ---------- */
+html.view-app .section.contact {
+  padding: 1.75rem var(--app-right) 1.5rem var(--app-left);
+  background: var(--app-bg);
+  color: var(--app-ink);
+}
+html.view-app .section.contact.reveal-armed { clip-path: none; }
+html.view-app .section.contact :is(h2, .instant-title) { color: var(--app-ink); text-align: start; }
+html.view-app .section.contact h2 .char { color: var(--app-ink); }
+html.view-app #contact p { color: var(--app-ink-soft); font-size: 1rem; text-align: start; }
+html.view-app #contact-form { display: flex; flex-direction: column; min-width: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+html.view-app #contact-form label { color: var(--app-ink); }
+html.view-app #contact-form :is(input:not([type="checkbox"]), textarea) {
+  min-height: 48px;
+  border: 1px solid var(--color-taupe);
+  border-radius: .75rem;
+  background: var(--app-card);
+  color: var(--app-ink);
+}
+html.view-app #contact-form label[for="gdpr-acceptance"] a { color: var(--app-ink); white-space: normal; }
+html.view-app #contact-form #gdpr-acceptance { min-width: 44px; min-height: 44px; }
+html.view-app #contact-form label[for="gdpr-acceptance"] { min-width: 0; }
+html.view-app #contact-form [type="submit"] { width: 100%; min-height: 52px; border-radius: .75rem; background: var(--color-gold); color: var(--app-ink); font-size: 1rem; }
+
+/* ---------- FAQ teaser, map, footer ---------- */
+html.view-app :is(main, footer) .btn { font-size: 1rem; }
+html.view-app iframe[src*="google.com/maps"] { height: 240px; }
+html.view-app footer :is(p, a) { font-size: 1rem; }
+html.view-app .footer-icons { flex-wrap: wrap; }
+html.view-app #footer [data-view="classic"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1rem;
+  border: 1px solid rgba(245, 203, 92, 0.7);
+  border-radius: .75rem;
+  background: transparent;
+  color: var(--color-gold);
+  font: 700 1rem/1 var(--font-base);
+  cursor: pointer;
+}
+
+/* ---------- Bottom navigation (light, gold indicator) ---------- */
+html.view-app .side-float { display: none; }
+html.view-app .app-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 900;
+  height: var(--app-bar-height);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-top: 1px solid var(--app-line);
+  background: rgba(245, 241, 237, 0.97);
+  color: #6b6460;
+}
+html.view-app .app-bar a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  color: inherit;
+  font: 600 1rem/1.2 var(--font-base);
+  text-decoration: none;
+}
+html.view-app .app-bar a i { font-size: 1.125rem; }
+html.view-app .app-bar a[href^="tel:"] i { color: #1f8f4e; }
+html.view-app .app-bar [aria-current] { color: var(--app-ink); }
+html.view-app .app-bar [aria-current]::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 40px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--color-gold);
+}
+html.view-app body:has(:is(input, textarea):focus) .app-bar,
+html.view-app body.nav-open .app-bar { display: none; }
+
+html.view-app .cookie-banner {
+  bottom: calc(var(--app-bar-height) + .25rem);
+  max-height: calc(100vh - var(--app-bar-height) - 60px);
+  max-height: calc(100dvh - var(--app-bar-height) - 60px);
+  overflow: auto;
+  padding: 1rem;
+}
+html.view-app .cookie-container { gap: .5rem; }
+html.view-app .cookie-text { min-width: min(100%, 260px); }
+
+/* ---------- Heading reveal: show text at once in the app view ---------- */
+html.view-app .section-header h2 { visibility: visible; }
+html.view-app .section-header h2 .char { opacity: 1; transform: none; }
+html.view-app .section-header div:has(> h2) > span:first-child { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.view-app *, html.view-app *::before, html.view-app *::after {
+    animation-name: none;
+    transition-property: none;
+    transition-delay: 0s;
+  }
+}

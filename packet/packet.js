@@ -124,6 +124,7 @@
      control count, so the "length" field can't be read that way. */
   function field(name) {
     var el = form.querySelector('[name="' + name + '"]');
+    if (el && el.type === "radio") el = form.querySelector('[name="' + name + '"]:checked');
     return el && el.value ? el.value.trim() : "";
   }
 
@@ -181,8 +182,9 @@
     lines.push(
       "",
       "Contents: " + field("contents"),
-      "Size: " + (field("size") || "-"),
-      "Weight: " + (field("weight") || "-"),
+      "Size: " + sizeText(),
+      "Weight: " + (field("weight") ? field("weight") + " kg" : "-"),
+      "Estimate shown: " + estimateText(),
       "",
       "Found us: " + field("heardFrom"),
       "Notes: " + (field("specialInstructions") || "-")
@@ -198,6 +200,192 @@
     form.addEventListener("reset", function () { setTimeout(syncDelivery, 0); });
     syncDelivery();
   }
+
+  /* Package step: live cost estimate.
+     Courier prices per size (Small, Medium, Large) are the ones in the
+     parcel NocoDB table "Τιμές BOX NOW" (read 2026-12-02; Bulgaria updated
+     2026-12-01). Change them here when that table changes. The size of a
+     locker class is decided by the parcel height on a 60 x 45 cm base:
+     8, 17 and 36 cm. Only the size sets the price: the weight is asked
+     but does not change it (user's rule, 2026-12-02). Every other country
+     gets no number: we confirm after measuring. */
+  var FEE = 15;
+  var EU21 = { small: 9, medium: 20, large: 25 };
+  var PRICES = {
+    "Austria": EU21, "Belgium": EU21, "Czechia": EU21, "Denmark": EU21,
+    "Estonia": EU21, "Finland": EU21, "France": EU21, "Germany": EU21,
+    "Hungary": EU21, "Ireland": EU21, "Italy": EU21, "Latvia": EU21,
+    "Lithuania": EU21, "Luxembourg": EU21, "Netherlands": EU21, "Poland": EU21,
+    "Portugal": EU21, "Romania": EU21, "Slovakia": EU21, "Spain": EU21,
+    "Sweden": EU21,
+    "Greece": { small: 3, medium: 5, large: 10, locker: true },
+    "Cyprus": { small: 7, medium: 10, large: null, locker: true },
+    "Bulgaria": { small: 7, medium: 10, large: 17, locker: true }
+  };
+  var SIZE_NAMES = { small: "Small", medium: "Medium", large: "Large", bigger: "Oversized / Not sure" };
+  var dimEls = ["dimL", "dimW", "dimH"].map(function (id) { return document.getElementById(id); });
+  var est = {
+    ship: document.getElementById("pkShip"),
+    shipLabel: document.getElementById("pkShipLabel"),
+    total: document.getElementById("pkTotal"),
+    note: document.getElementById("pkNote")
+  };
+  var lastEstimate = "-";
+
+  function euro(n) { return "€" + n.toFixed(2); }
+
+  function exactDims() {
+    var v = dimEls.map(function (el) { return el ? parseFloat(el.value) : NaN; });
+    return v.every(function (n) { return n > 0; }) ? v : null;
+  }
+
+  /* exact size, if given, picks the card: longest side up to 60 cm,
+     middle side up to 45 cm, the smallest side is the height class */
+  function sizeFromDims(d) {
+    var s = d.slice().sort(function (a, b) { return b - a; });
+    if (s[0] > 60 || s[1] > 45) return "bigger";
+    if (s[2] <= 8) return "small";
+    if (s[2] <= 17) return "medium";
+    if (s[2] <= 36) return "large";
+    return "bigger";
+  }
+
+  function sizeText() {
+    var s = field("size");
+    var d = exactDims();
+    var out = s ? SIZE_NAMES[s] : "-";
+    if (d) out += " (exact " + d.join(" x ") + " cm)";
+    return out;
+  }
+
+  function estimateText() { return lastEstimate; }
+
+  function show(label, ship, total, note) {
+    if (!est.ship) return;
+    est.shipLabel.textContent = label;
+    est.ship.textContent = ship;
+    est.total.textContent = total;
+    est.note.textContent = note;
+  }
+
+  var CONFIRM = "We send you the exact shipping cost once your parcel arrives and we measure it.";
+
+  function updateEstimate() {
+    if (!est.ship) return;
+    if (isPickup()) {
+      lastEstimate = euro(FEE) + " (pickup in Kavala)";
+      show("Shipping", "Not needed", euro(FEE), "You collect your parcel from our office in Kavala.");
+      return;
+    }
+    var country = field("country");
+    if (!country) {
+      lastEstimate = "-";
+      show("Shipping", "Choose your country", euro(FEE) + " + shipping", "Choose your country above to see an estimate.");
+      return;
+    }
+    var name = countryName();
+    var p = PRICES[country];
+    if (!p) {
+      lastEstimate = euro(FEE) + " + shipping to be confirmed";
+      show("Shipping to " + name, "Confirmed on arrival", euro(FEE) + " + shipping", CONFIRM);
+      return;
+    }
+    var size = field("size");
+    var label = "Estimated shipping to " + name;
+    var lo, hi;
+    if (size) {
+      lo = hi = size;
+    } else {
+      /* no size yet: small to medium, as in our replies */
+      lo = "small";
+      hi = "medium";
+    }
+    var a = lo === "bigger" ? null : p[lo];
+    var b = hi === "bigger" ? null : p[hi];
+    if (a == null || b == null) {
+      lastEstimate = euro(FEE) + " + shipping to be confirmed";
+      show(label, "Confirmed on arrival", euro(FEE) + " + shipping", CONFIRM);
+      return;
+    }
+    if (a === b) {
+      lastEstimate = euro(FEE + a) + " (handling " + FEE + " + shipping " + a + ")";
+      show(label, euro(a), euro(FEE + a), "Estimate based on the size you chose. We confirm the final cost once your parcel arrives.");
+    } else {
+      lastEstimate = euro(FEE + a) + " to " + euro(FEE + b) + " (size not chosen)";
+      show(label, euro(a) + " to " + euro(b), euro(FEE + a) + " to " + euro(FEE + b), "Choose a size to narrow the estimate. We confirm the final cost once your parcel arrives.");
+    }
+  }
+
+  function onDims() {
+    var d = exactDims();
+    if (!d) { updateEstimate(); return; }
+    var r = form.querySelector('input[name="size"][value="' + sizeFromDims(d) + '"]');
+    if (r && !r.checked) {
+      r.checked = true;
+      r.dispatchEvent(new Event("change", { bubbles: true })); /* updates the estimate and opens the box */
+    } else {
+      updateEstimate();
+    }
+  }
+
+  if (form) {
+    form.addEventListener("change", updateEstimate);
+    form.addEventListener("input", function (e) {
+      if (dimEls.indexOf(e.target) > -1) onDims();
+      else if (e.target.name === "weight" || e.target.name === "otherCountry") updateEstimate();
+    });
+    form.addEventListener("reset", function () { setTimeout(updateEstimate, 0); });
+    updateEstimate();
+  }
+
+  /* Size cards: the box opens only when its size is selected, and closes
+     when another size is chosen (user's rule 2026-12-02: no hover). The
+     opening strip loads only when the size cards come near the screen. */
+  (function () {
+    if (!form) return;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var LAST = 13;
+    var items = [].slice.call(form.querySelectorAll(".pk-size")).map(function (card) {
+      var art = card.querySelector(".pk-box-real"), input = card.querySelector("input");
+      var it = { art: art, input: input, f: 0, ready: false, timer: null };
+      var url = art && art.getAttribute("data-sprite");
+      it.load = function () {
+        if (!url || it.loading) return;
+        it.loading = true;
+        var im = new Image();
+        im.onload = function () {
+          art.style.setProperty("--sprite", "url(" + url + ")");
+          art.classList.add("is-sprite");
+          it.ready = true;
+          play(it);
+        };
+        im.src = url;
+      };
+      return it;
+    });
+    function play(it) {
+      if (!it.art) return;
+      if (!it.ready) { if (it.input.checked) it.load(); return; }
+      var target = it.input.checked ? LAST : 0;
+      clearInterval(it.timer);
+      if (reduce) { it.f = target; it.art.style.setProperty("--f", it.f); return; }
+      it.timer = setInterval(function () {
+        if (it.f === target) { clearInterval(it.timer); return; }
+        it.f += it.f < target ? 1 : -1;
+        it.art.style.setProperty("--f", it.f);
+      }, 36);
+    }
+    function all() { items.forEach(play); }
+    form.addEventListener("change", function (e) { if (e.target.name === "size") all(); });
+    form.addEventListener("reset", function () { setTimeout(all, 0); });
+    var sec = form.querySelector(".pk-sizes");
+    if (sec && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { items.forEach(function (i) { i.load(); }); io.disconnect(); }
+      }, { rootMargin: "300px" });
+      io.observe(sec);
+    }
+  })();
 
   if (form && toast) {
     form.addEventListener("submit", async function (e) {

@@ -37,7 +37,6 @@ img{display:block;max-width:100%}
 :where(.vo-page) :is(h1,h2,h3,h4,h5,h6){font-family:var(--display);color:inherit;margin:0}
 :where(.vo-page) p{margin:0;color:inherit;font-size:inherit;line-height:inherit}
 :where(.vo-page) strong{font-weight:700;color:var(--text)}
-html.intro-anim-playing{cursor:wait}
 html.js .vo-intro__logo,html.js .vo-intro__title,html.js .vo-intro__image,html.js .vo-intro__text,html.js .vo-intro__ctas{visibility:hidden}
 html.js.ready .vo-intro__logo,html.js.ready .vo-intro__title,html.js.ready .vo-intro__image,html.js.ready .vo-intro__text,html.js.ready .vo-intro__ctas{visibility:visible}
 
