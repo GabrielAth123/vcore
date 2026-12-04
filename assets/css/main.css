@@ -275,6 +275,7 @@ a:focus-visible {
 
     font-size: var(--fs-lg);
     font-weight: 600;
+    font-family: var(--font-base); /* a <button> does not inherit the page font (2026-12-04) */
 
        background: var(--color-gold);
     color: var(--color-primary);
@@ -2652,7 +2653,7 @@ html[lang="el"] .hero-content {
   box-shadow: var(--shadow-md);
 }
 
-.faq-sidebar h3 {
+.faq-sidebar h2 {
   font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -3665,7 +3666,7 @@ border-radius: 10px;
     border-bottom: 1px solid rgba(var(--dark-rgb), 0.03);
 }
 
-.legal-section-block h3 {
+.legal-section-block h2 {
     font-family: var(--font-base); /* Αλλάζει από Playfair σε Inter για απόλυτη καθαρότητα */
     font-size: var(--fs-lg); 
     font-weight: 700;
@@ -3860,7 +3861,7 @@ border-radius: 10px;
     border-bottom: 1px solid rgba(var(--dark-rgb), 0.03);
 }
 
-.policies-section-block h3 {
+.policies-section-block h2 {
     font-family: var(--font-base);
     font-size: var(--fs-lg); 
     font-weight: 700;
@@ -4614,7 +4615,14 @@ img {
   h3 { font-weight: 500; line-height: 1.3;  }
   :root body h3,
   :root .cc-integration-pillars .cc-pillar-content h3,
-  :root .nx-faq__group h3.nx-faq__title { font-size: 1.25rem; }
+  :root .nx-faq__group h3.nx-faq__title,
+  :root .policies-section-block h2,
+  :root .legal-section-block h2,
+  :root .faq-sidebar h2 { font-size: 1.25rem; }
+  /* section titles that are h2 but keep the h3 look (2026-12-04) */
+  .policies-section-block h2,
+  .legal-section-block h2,
+  .faq-sidebar h2 { line-height: 1.3; }
   h4 { font-size: 1.1rem;  font-weight: 500; }
   p  { font-size: 0.95rem; line-height: 1.6; }
 
@@ -5249,7 +5257,10 @@ img {
   :root body h2 { font-size: 1.4rem; }
   :root body h3,
   :root .cc-integration-pillars .cc-pillar-content h3,
-  :root .nx-faq__group h3.nx-faq__title { font-size: 1.15rem; }
+  :root .nx-faq__group h3.nx-faq__title,
+  :root .policies-section-block h2,
+  :root .legal-section-block h2,
+  :root .faq-sidebar h2 { font-size: 1.15rem; }
 
   :root body .section-header h2, :root body .section-header h1.contact-title {
     font-size: 1.4rem;
@@ -5848,3 +5859,51 @@ html { scroll-padding-top: calc(var(--header-util-h) + var(--header-main-h) + 8p
 .vc-breadcrumb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 .vc-breadcrumb a:hover,.vc-breadcrumb a:focus-visible{opacity:1}
 .vc-breadcrumb li[aria-current="page"]{opacity:.95}
+
+/* ==========================================================
+   CONTACT FORM CONSENT (2026-12-04)
+   The checkbox + "I have read and accept the Terms of Service and
+   Privacy Policy" row of the contact form on the 5 homepages and the
+   5 contact pages. These rules replace the same inline styles that
+   were repeated in all 10 files. The text wraps on every language
+   (English had nowrap), and the two links are the label's white,
+   bold and underlined (they were #3498db blue, about 1.3:1 on the
+   slate form, unreadable).
+========================================================== */
+.contact-form .form-group.consent-group {
+  grid-column: span 2;
+  width: 100%;
+  margin: 25px 0 15px 0;
+  display: block;
+  text-align: center;
+}
+.contact-form .consent-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+.contact-form .consent-row .consent-check {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transform: translateY(1px);
+}
+.contact-form .consent-label {
+  font-size: 15px;
+  color: #ffffff;
+  font-weight: normal;
+  margin: 0;
+  cursor: pointer;
+  white-space: normal;
+  line-height: 20px;
+}
+.contact-form .consent-link {
+  color: inherit;
+  text-decoration: underline;
+  font-weight: bold;
+}

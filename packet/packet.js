@@ -50,32 +50,6 @@
     });
   }
 
-  /* Form progress rail — highlights the section currently in view. */
-  var railSteps = document.querySelectorAll(".rail-step");
-  var formSections = document.querySelectorAll("#questionnaireForm .form-section");
-
-  if (railSteps.length && formSections.length && "IntersectionObserver" in window) {
-    var railObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          var index = Array.prototype.indexOf.call(formSections, entry.target);
-          var step = railSteps[index];
-          if (!step) return;
-          if (entry.isIntersecting) {
-            step.classList.add("is-active");
-          } else {
-            step.classList.remove("is-active");
-          }
-        });
-      },
-      { threshold: 0, rootMargin: "-40% 0px -50% 0px" }
-    );
-
-    formSections.forEach(function (section) {
-      railObserver.observe(section);
-    });
-  }
-
   /* Terms & Liability accordion. */
   var termsToggle = document.getElementById("termsToggle");
   var termsFullWrap = document.getElementById("termsFullWrap");
@@ -534,4 +508,74 @@
       .fromTo(img, { yPercent: -20 }, { yPercent: 0, ease: 'none' });
   });
 
+})();
+
+/* FAQ: category cards show one group; closed groups stay findable (hidden="until-found") */
+(function(){
+  var sec=document.querySelector('.nx-faq'); if(!sec) return;
+  var cards=[].slice.call(sec.querySelectorAll('.nx-cat')), groups=[].slice.call(sec.querySelectorAll('.nx-faq__group'));
+  sec.classList.add('nx-faq--js');
+  function show(id){
+    groups.forEach(function(g){ if(g.id===id){g.removeAttribute('hidden');} else {g.setAttribute('hidden','until-found');} });
+    cards.forEach(function(c){ c.setAttribute('aria-current', c.dataset.group===id ? 'true':'false'); });
+  }
+  cards.forEach(function(c){ c.addEventListener('click',function(e){ e.preventDefault(); show(c.dataset.group); }); });
+  groups.forEach(function(g){ g.addEventListener('beforematch',function(){ show(g.id); }); });
+  var h=location.hash.slice(1); show(groups.some(function(g){return g.id===h;}) ? h : groups[0].id);
+})();
+
+/* Live parcel label: mirrors the form and the estimate; steps jump to their section */
+(function(){
+  var form=document.getElementById('questionnaireForm'), label=document.getElementById('pkLabel'); if(!form||!label) return;
+  var mbar=document.getElementById('pkMbar'), mbtn=mbar.querySelector('button');
+  var sections=[].slice.call(form.querySelectorAll('.form-section'));
+  var steps=[].slice.call(label.querySelectorAll('[data-step]'));
+  var SIZE={small:'Small',medium:'Medium',large:'Large',bigger:'Oversized'};
+  function q(n){return form.elements[n];}
+  function val(n){var e=q(n); if(!e) return ''; if(e.length!==undefined&&!e.tagName){for(var i=0;i<e.length;i++) if(e[i].checked) return e[i].value; return '';} return (e.value||'').trim();}
+  function L(k){return label.querySelector('[data-l="'+k+'"]')||mbar.querySelector('[data-l="'+k+'"]');}
+  function put(k,text,empty){var el=L(k); if(!el) return; var t=text||empty||''; if(el.textContent!==t){el.textContent=t; if(text){el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new');}} el.classList.toggle('is-empty',!text);}
+  function countryName(){var s=q('country'); if(!s||!s.value) return ''; if(s.value==='other') return val('otherCountry'); return s.options[s.selectedIndex].text.trim();}
+  function update(){
+    var pickup=val('service')==='pickup';
+    put('svc',pickup?'Hold in Kavala':'Forward');
+    put('tok',pickup?'For':'To');
+    var name=(val('firstName')+' '+val('lastName')).trim();
+    put('name',name,'Your name');
+    if(pickup){put('addr1',''); put('addr2','Collect at VCORE, Kavala'); L('addr2').classList.remove('is-empty'); put('country','Greece');}
+    else{
+      put('addr1',(val('streetName')+' '+val('streetNumber')).trim());
+      put('addr2',(val('postalCode')+' '+val('city')).trim());
+      put('country',countryName(),'Country');
+    }
+    var sz=val('size'), dims=[val('dimL'),val('dimW'),val('dimH')];
+    var szt=SIZE[sz]||''; if(dims[0]&&dims[1]&&dims[2]) szt=(szt?szt+', ':'')+dims.join(' × ')+' cm';
+    put('size',szt,'Not set');
+    put('weight',val('weight')?val('weight')+' kg':'','Not set');
+    put('contents',val('contents'),'Not set');
+    var tot=document.getElementById('pkTotal'); var t=tot?tot.textContent.trim():'';
+    L('total').textContent=t; L('total2').textContent=t;
+    var sh=document.getElementById('pkShip'), shl=document.getElementById('pkShipLabel'), nt=document.getElementById('pkNote');
+    if(sh) L('ship').textContent=sh.textContent.trim(); if(shl) L('shipk').textContent=shl.textContent.trim(); if(nt) L('note').textContent=nt.textContent.trim();
+    var mini=[SIZE[sz],pickup?'Pickup in Kavala':countryName()].filter(Boolean).join(' · ');
+    L('mini').textContent=mini||'Your parcel';
+    sections.forEach(function(s,i){
+      var req=[].slice.call(s.querySelectorAll('[required]')).filter(function(e){return !e.disabled&&e.offsetParent!==null;});
+      var done=req.length?req.every(function(e){return e.checkValidity();}):false;
+      if(i===3&&!req.length) done=true;
+      if(steps[i]) steps[i].classList.toggle('is-done',done);
+    });
+  }
+  form.addEventListener('input',function(){setTimeout(update,0);});
+  form.addEventListener('change',function(){setTimeout(update,0);});
+  steps.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); var s=sections[+a.dataset.step]; if(!s) return; label.classList.remove('is-open'); mbtn.setAttribute('aria-expanded','false'); s.scrollIntoView({behavior:'smooth',block:'start'}); var f=s.querySelector('input:not([type=hidden]),select,textarea'); if(f) setTimeout(function(){f.focus({preventScroll:true});},500);});});
+  if('IntersectionObserver' in window){
+    var cur=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=sections.indexOf(en.target); steps.forEach(function(a,j){a.classList.toggle('is-current',j===i);});}});},{rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(function(s){cur.observe(s);});
+    var vis=new IntersectionObserver(function(es){es.forEach(function(en){mbar.hidden=!en.isIntersecting; if(!en.isIntersecting) label.classList.remove('is-open');});});
+    vis.observe(form);
+  }
+  mbtn.addEventListener('click',function(){var o=label.classList.toggle('is-open'); mbtn.setAttribute('aria-expanded',o?'true':'false');});
+  label.querySelector('.pk-label__close').addEventListener('click',function(){label.classList.remove('is-open'); mbtn.setAttribute('aria-expanded','false'); mbtn.focus();});
+  update();
 })();

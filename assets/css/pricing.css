@@ -313,7 +313,14 @@
     opacity: 0.8;
 }
 
-.hero-service-btn h4 {
+/* the tab name was an <h4> inside the <button> (a heading is not allowed
+   there); it is a <strong> now (a span would pick up the four animated border spans rules), with the h4 look it had (2026-12-04) */
+.hero-service-btn .hero-service-name {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
     font-weight: 400;
     color: var(--color-secondary); 
     margin: 0;
@@ -1418,7 +1425,7 @@
     letter-spacing: 2px;
   }
 
-  .hero-service-btn h4 {
+  .hero-service-btn .hero-service-name {
     font-size: 0.875rem;
   }
 
