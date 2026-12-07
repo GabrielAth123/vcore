@@ -73,11 +73,16 @@
     var r = logo.getBoundingClientRect();
     gsap.set(logo, { y: vh / 2 - (r.top + r.height / 2) });
 
+    // the intro never locks the scroll: the first wheel, touch, key or scroll jumps it to its end state
+    var skipEvents = ['wheel', 'touchstart', 'keydown', 'scroll'];
+    function skipIntro() { if (tl.isActive() || tl.progress() < 1) tl.progress(1); }
+    function stopSkipping() { skipEvents.forEach(function (e) { window.removeEventListener(e, skipIntro, { passive: true }); }); }
     var tl = gsap.timeline({
       defaults: { duration: .6, ease: 'ff_expo_out' },
-      onStart: function () { lenis.stop(); html.classList.add('intro-anim-playing'); },
-      onComplete: function () { lenis.start(); html.classList.remove('intro-anim-playing'); titleSplit.revert(); }
+      onStart: function () { html.classList.add('intro-anim-playing'); },
+      onComplete: function () { stopSkipping(); html.classList.remove('intro-anim-playing'); titleSplit.revert(); }
     });
+    skipEvents.forEach(function (e) { window.addEventListener(e, skipIntro, { passive: true }); });
     tl.fromTo(circles, { drawSVG: '0%' }, { duration: 1, drawSVG: '100%', stagger: .02, ease: 'power2.out' })
       .fromTo(letters, { y: 200, opacity: 0 }, { duration: 1, y: 0, opacity: 1, stagger: .01, ease: 'power2.inOut' }, '<-0.4')
       .to(logo, { y: 0, scale: 1, duration: 1, ease: 'power4.inOut' }, '<+1')

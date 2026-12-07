@@ -67,7 +67,7 @@
 
  
    <!-- Main CSS -->
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261125">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261204b">
   <link rel="preload" href="/assets/fonts/eb-garamond/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/eb-garamond/eb-garamond-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/splitting.css?v=20260928">
@@ -501,14 +501,13 @@
     </div>
 
     <!-- DOĞRU LİNKLERLE GDPR ONAY KUTUSU -->
-    <div class="form-group" style="grid-column: span 2 !important; width: 100%; margin: 25px 0 15px 0; display: block; text-align: center;">
-      <div style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%;">
+    <div class="form-group consent-group">
+      <div class="consent-row">
         
-        <input id="gdpr-acceptance" name="gdpr_acceptance" type="checkbox" required 
-               style="width: 20px !important; height: 20px !important; margin: 0; padding: 0; cursor: pointer; flex-shrink: 0; transform: translateY(1px);">
+        <input id="gdpr-acceptance" name="gdpr_acceptance" type="checkbox" class="consent-check" required>
         
-        <label for="gdpr-acceptance" style="font-size: 15px; color: #ffffff; font-weight: normal; margin: 0; cursor: pointer; white-space: normal; line-height: 20px;">
-          <a href="/terms-of-service.html" target="_blank" style="color: #3498db; text-decoration: underline; font-weight: bold;">Kullanım Koşulları</a> ve <a href="/privacy-policy.html" target="_blank" style="color: #3498db; text-decoration: underline; font-weight: bold;">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum. *
+        <label for="gdpr-acceptance" class="consent-label">
+          <a href="/terms-of-service.html" target="_blank" class="consent-link">Kullanım Koşulları</a> ve <a href="/privacy-policy.html" target="_blank" class="consent-link">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum. *
         </label>
         
       </div>

@@ -64,7 +64,7 @@
 
 <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css?v=20261125">
  <!-- Main CSS -->
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261125">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261204b">
   <link rel="stylesheet" href="../assets/css/splitting.css?v=20260928">
   
   <!-- Structured Data - JSON-LD -->
@@ -1888,14 +1888,13 @@
     </div>
 
     <!-- GDPR 复选框与正确的链接 -->
-    <div class="form-group" style="grid-column: span 2 !important; width: 100%; margin: 25px 0 15px 0; display: block; text-align: center;">
-      <div style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%;">
+    <div class="form-group consent-group">
+      <div class="consent-row">
         
-        <input id="gdpr-acceptance" name="gdpr_acceptance" type="checkbox" required 
-               style="width: 20px !important; height: 20px !important; margin: 0; padding: 0; cursor: pointer; flex-shrink: 0; transform: translateY(1px);">
+        <input id="gdpr-acceptance" name="gdpr_acceptance" type="checkbox" class="consent-check" required>
         
-        <label for="gdpr-acceptance" style="font-size: 15px; color: #ffffff; font-weight: normal; margin: 0; cursor: pointer; white-space: normal; line-height: 20px;">
-          我已阅读并接受 <a href="/terms-of-service.html" target="_blank" style="color: #3498db; text-decoration: underline; font-weight: bold;">服务条款</a> 和 <a href="/privacy-policy.html" target="_blank" style="color: #3498db; text-decoration: underline; font-weight: bold;">隐私政策</a>。*
+        <label for="gdpr-acceptance" class="consent-label">
+          我已阅读并接受 <a href="/terms-of-service.html" target="_blank" class="consent-link">服务条款</a> 和 <a href="/privacy-policy.html" target="_blank" class="consent-link">隐私政策</a>。*
         </label>
         
       </div>

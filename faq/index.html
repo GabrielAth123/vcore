@@ -59,7 +59,7 @@
 <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css?v=20261125">
 
 <!-- Main CSS -->
-<link rel="stylesheet" href="../assets/css/main.css?v=20261125">
+<link rel="stylesheet" href="../assets/css/main.css?v=20261204b">
 
 
 
@@ -1069,7 +1069,7 @@
 <div class="faq-container">
 
   <aside class="faq-sidebar" aria-label="FAQ Navigation">
-    <h3>Categories</h3>
+    <h2>Categories</h2>
     <ul>
       <li><a href="#virtual-office">Virtual Office</a></li>
       <li><a href="#tax-compliance">Tax & Compliance</a></li>
@@ -1849,7 +1849,29 @@
     });
   </script>
 
- </body>
+ <script>
+  /* Header scroll hide/show, same as /tr/afm/ and /el/faq/ */
+  (function () {
+    let lastScroll = 0;
+    const header = document.querySelector('#site-header');
+    const scrollThreshold = 100;
+    if (!header) return;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll <= scrollThreshold) {
+        header.style.transform = 'translateY(0)'; document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 'px');
+        return;
+      }
+      if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+        header.style.transform = 'translateY(-100%)'; document.documentElement.style.setProperty('--header-offset', '0px');
+      } else if (currentScroll < lastScroll) {
+        header.style.transform = 'translateY(0)'; document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 'px');
+      }
+      lastScroll = currentScroll;
+    });
+  })();
+</script>
+</body>
 </html>
 
 
