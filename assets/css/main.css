@@ -5653,17 +5653,19 @@ html { scroll-padding-top: calc(var(--header-util-h) + var(--header-main-h) + 8p
   margin-inline: auto;
   padding-inline: 2.125rem;
   display: grid;
-  grid-template-columns: repeat(3, 1fr) 260px;
-  gap: 2.125rem;
+  grid-template-columns: 1fr 1fr 260px;
+  column-gap: 3rem;
+  row-gap: 1.75rem;
   align-items: start;
 }
+.services-panel-promo { grid-column: 3; grid-row: 1 / span 2; }
 .services-panel h3 {
   font-family: var(--font-base);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-gold);
   margin: 0 0 0.875rem;
 }
 .services-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6875rem; }

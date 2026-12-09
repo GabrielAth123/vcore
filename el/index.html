@@ -68,7 +68,7 @@
   <!-- Main CSS -->
   <!-- Greek headings font, loaded early so headings do not rewrap (and shift the page) when it arrives -->
   <link rel="preload" href="/assets/fonts/source-serif-4/source-serif-4-greek.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261204b">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261209">
   <link rel="stylesheet" href="../assets/css/splitting.css?v=20260928">
 
   <script type="application/ld+json">
@@ -209,7 +209,7 @@
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "5.0",
-        "reviewCount": "43",
+        "reviewCount": "45",
         "bestRating": "5",
         "worstRating": "1"
       },
@@ -340,28 +340,33 @@
       <div class="services-panel" id="services-panel" hidden>
         <div class="services-panel-inner">
           <div>
-            <h3>Διεύθυνση &amp; Αλληλογραφία</h3>
+            <h3>Επιχειρηματική Παρουσία</h3>
             <ul>
               <li><a href="/el/vo/">Φορολογική Έδρα</a></li>
-              <li><a href="/packet/">Παραλαβή Δεμάτων &amp; Ασφαλής Αποθήκευση</a></li>
+              <li><a href="/el/#business-support">Σύσταση Εταιρείας</a></li>
               <li><a href="/afm/">ΑΦΜ για Αλλοδαπούς</a></li>
             </ul>
           </div>
           <div>
-            <h3>Επικοινωνία</h3>
+            <h3>Διοικητική Υποστήριξη</h3>
             <ul>
-              <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
-              <li><a href="/el/#services">Ελληνικός Αριθμός Τηλεφώνου</a></li>
-              <li><a href="/el/#business-support">Business Concierge</a></li>
+              <li><a href="/el/#services">Συντονισμός Νομικών &amp; Λογιστικών Υπηρεσιών</a></li>
+              <li><a href="/el/#services">Υπηρεσίες Προσλήψεων</a></li>
             </ul>
           </div>
           <div>
-            <h3>Διοίκηση &amp; Υποστήριξη</h3>
+            <h3>Concierge &amp; Τοπική Υποστήριξη</h3>
             <ul>
-              <li><a href="/el/#services">Διοικητική Υποστήριξη</a></li>
-              <li><a href="/el/#services">Νομική &amp; Λογιστική Υποστήριξη</a></li>
+              <li><a href="/el/#business-support">Business Concierge</a></li>
               <li><a href="/el/#services">Διαχείριση Ακινήτων</a></li>
-              <li><a href="/el/#services">Υπηρεσίες Προσλήψεων</a></li>
+              <li><a href="/packet/">Προώθηση &amp; Φύλαξη Δεμάτων</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Υπηρεσίες Επικοινωνίας</h3>
+            <ul>
+              <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
+              <li><a href="/el/#services">Ελληνικός Αριθμός Τηλεφώνου</a></li>
             </ul>
           </div>
           <div class="services-panel-promo">
@@ -382,14 +387,15 @@
             </button>
             <ul class="mobile-subnav" id="mobile-services" hidden>
               <li><a href="/el/vo/">Φορολογική Έδρα</a></li>
-              <li><a href="/packet/">Παραλαβή Δεμάτων &amp; Ασφαλής Αποθήκευση</a></li>
+              <li><a href="/el/#business-support">Σύσταση Εταιρείας</a></li>
               <li><a href="/afm/">ΑΦΜ για Αλλοδαπούς</a></li>
-              <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
-              <li><a href="/el/#business-support">Business Concierge</a></li>
-              <li><a href="/el/#services">Διοικητική Υποστήριξη</a></li>
-              <li><a href="/el/#services">Νομική &amp; Λογιστική Υποστήριξη</a></li>
-              <li><a href="/el/#services">Διαχείριση Ακινήτων</a></li>
+              <li><a href="/el/#services">Συντονισμός Νομικών &amp; Λογιστικών Υπηρεσιών</a></li>
               <li><a href="/el/#services">Υπηρεσίες Προσλήψεων</a></li>
+              <li><a href="/el/#business-support">Business Concierge</a></li>
+              <li><a href="/el/#services">Διαχείριση Ακινήτων</a></li>
+              <li><a href="/packet/">Προώθηση &amp; Φύλαξη Δεμάτων</a></li>
+              <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
+              <li><a href="/el/#services">Ελληνικός Αριθμός Τηλεφώνου</a></li>
             </ul>
           </li>
           <li><a href="/el/pricing/">Τιμές</a></li>
@@ -435,6 +441,7 @@
           if (services && !services.panel.contains(e.target) && e.target !== services.btn) services.close();
         });
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { const mn = document.getElementById('mobile-nav'), hb = document.getElementById('hamburger-btn'); if (mn && hb && mn.classList.contains('active')) { hb.click(); hb.focus(); } }
           if (e.key === 'Escape' && services && services.btn.getAttribute('aria-expanded') === 'true') {
             services.close();
             services.btn.focus();
@@ -514,12 +521,12 @@
 
           <a href="https://www.google.com/maps/search/?api=1&amp;query=VCORE+Business+Services&amp;query_place_id=ChIJd5RCSM27rhQRWSZYne8Qyc8"
              target="_blank" rel="noopener noreferrer"
-             aria-label="5.0 στα 5 από 43 κριτικές Google. Διαβάστε τις κριτικές μας στη Google."
+             aria-label="5.0 στα 5 από 45 κριτικές Google. Διαβάστε τις κριτικές μας στη Google."
              class="hero-rating">
             <span class="hero-rating-row">
               <span class="hero-rating-stars" aria-hidden="true">★★★★★</span>
               <strong class="hero-rating-score">5.0/5</strong>
-              <span>43 κριτικές Google</span>
+              <span>45 κριτικές Google</span>
             </span>
             <span class="hero-rating-place">Καβάλα, Ελλάδα</span>
           </a>
@@ -1059,7 +1066,7 @@
              style="height: 20px;" alt="Google">
         <div class="review-badge-text">
             <span class="review-badge-rating">5.0 <span style="color:#FBBC04;">★★★★★</span></span>
-            <span class="review-badge-count">43 κριτικές</span>
+            <span class="review-badge-count">45 κριτικές</span>
         </div>
     </a>
 

@@ -59,7 +59,7 @@
 <link rel="stylesheet" href="../../assets/fontawesome/css/all.min.css?v=20261125">
 
 <!-- Main CSS -->
-<link rel="stylesheet" href="../../assets/css/main.css?v=20261204b">
+<link rel="stylesheet" href="../../assets/css/main.css?v=20261209">
 
 
 
@@ -941,28 +941,33 @@
   <div class="services-panel" id="services-panel" hidden>
     <div class="services-panel-inner">
       <div>
-        <h3>Adres &amp; Posta</h3>
+        <h3>Ticari Varlık</h3>
         <ul>
           <li><a href="/tr/#virtual-office">Sanal Ofis Adresi</a></li>
-          <li><a href="/packet/">Paket Teslim Alma ve Güvenli Depolama</a></li>
+          <li><a href="/tr/#business-support">Şirket Kuruluşu</a></li>
           <li><a href="/tr/afm/">Yunan Vergi Numarası (AFM)</a></li>
         </ul>
       </div>
       <div>
-        <h3>İletişim</h3>
+        <h3>İdari Destek</h3>
         <ul>
-          <li><a href="/call-center/">Çağrı Yönetimi</a></li>
-          <li><a href="/tr/#services">Yunan Telefon Numarası</a></li>
-          <li><a href="/tr/#business-support">Business Concierge</a></li>
+          <li><a href="/tr/#services">Hukuk ve Muhasebe Hizmetleri Koordinasyonu</a></li>
+          <li><a href="/tr/#services">İşe Alım Hizmetleri</a></li>
         </ul>
       </div>
       <div>
-        <h3>Yönetim &amp; Destek</h3>
+        <h3>Concierge ve Yerel Destek</h3>
         <ul>
-          <li><a href="/tr/#services">İdari Destek</a></li>
-          <li><a href="/tr/#services">Hukuki &amp; Mali Destek</a></li>
+          <li><a href="/tr/#business-support">Business Concierge</a></li>
           <li><a href="/tr/#services">Mülk Yönetimi</a></li>
-          <li><a href="/tr/#services">İşe Alım Hizmetleri</a></li>
+          <li><a href="/packet/">Paket Yönlendirme ve Depolama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>İletişim Hizmetleri</h3>
+        <ul>
+          <li><a href="/call-center/">Çağrı Yönetimi</a></li>
+          <li><a href="/tr/#services">Yunan Telefon Numarası</a></li>
         </ul>
       </div>
       <div class="services-panel-promo">
@@ -983,14 +988,15 @@
         </button>
         <ul class="mobile-subnav" id="mobile-services" hidden>
           <li><a href="/tr/#virtual-office">Sanal Ofis Adresi</a></li>
-          <li><a href="/packet/">Paket Teslim Alma ve Güvenli Depolama</a></li>
+          <li><a href="/tr/#business-support">Şirket Kuruluşu</a></li>
           <li><a href="/tr/afm/">Yunan Vergi Numarası (AFM)</a></li>
-          <li><a href="/call-center/">Çağrı Yönetimi</a></li>
-          <li><a href="/tr/#business-support">Business Concierge</a></li>
-          <li><a href="/tr/#services">İdari Destek</a></li>
-          <li><a href="/tr/#services">Hukuki &amp; Mali Destek</a></li>
-          <li><a href="/tr/#services">Mülk Yönetimi</a></li>
+          <li><a href="/tr/#services">Hukuk ve Muhasebe Hizmetleri Koordinasyonu</a></li>
           <li><a href="/tr/#services">İşe Alım Hizmetleri</a></li>
+          <li><a href="/tr/#business-support">Business Concierge</a></li>
+          <li><a href="/tr/#services">Mülk Yönetimi</a></li>
+          <li><a href="/packet/">Paket Yönlendirme ve Depolama</a></li>
+          <li><a href="/call-center/">Çağrı Yönetimi</a></li>
+          <li><a href="/tr/#services">Yunan Telefon Numarası</a></li>
         </ul>
       </li>
       <li><a href="/tr/pricing/">Fiyatlar</a></li>
@@ -1036,6 +1042,7 @@
       if (services && !services.panel.contains(e.target) && e.target !== services.btn) services.close();
     });
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { const mn = document.getElementById('mobile-nav'), hb = document.getElementById('hamburger-btn'); if (mn && hb && mn.classList.contains('active')) { hb.click(); hb.focus(); } }
       if (e.key === 'Escape' && services && services.btn.getAttribute('aria-expanded') === 'true') {
         services.close();
         services.btn.focus();

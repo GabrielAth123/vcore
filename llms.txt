@@ -1,6 +1,6 @@
 # VCORE Business Services
 
-> VCORE Business Services is a virtual office, business administration and business concierge company in Kavala, Greece. It gives Greek and international businesses a registered business address (tax seat) with a real office, mail and parcel receiving and forwarding, administrative support and on-site representation across Eastern Macedonia and Thrace, so they can operate in Greece remotely. Last updated: 2026-11-25.
+> VCORE Business Services is a virtual office, business administration and business concierge company in Kavala, Greece. It gives Greek and international businesses a registered business address (tax seat) with a real office, mail and parcel receiving and forwarding, administrative support and on-site representation across Eastern Macedonia and Thrace, so they can operate in Greece remotely. Last updated: 2026-12-09.
 
 VCORE acts as a local operational partner for businesses, entrepreneurs, investors and international companies that need things handled in Greece while they are somewhere else. Its office is in Kavala. The registered address serves businesses from anywhere in Greece and abroad, and VCORE's team covers on-site work in all of Eastern Macedonia and Thrace: Kavala, Drama, Serres, Xanthi, Komotini, Alexandroupoli, Evros, Thasos and Samothrace, with Thessaloniki for concierge work when needed.
 
@@ -19,7 +19,7 @@ Prices exclude 24% VAT unless stated otherwise. Every fact below comes from the 
 - Founded: 2025
 - Languages: Greek, English, Turkish, Chinese, Ukrainian
 - Payments: bank transfer, Bitcoin (BTC), USDT, USDC
-- Reviews: 43 reviews on Google Maps, 8 reviews on Clutch
+- Reviews: 45 reviews on Google Maps, all 5 stars, 8 reviews on Clutch
 
 ## Virtual Office / registered business address (φορολογική έδρα)
 
@@ -54,16 +54,16 @@ How it works:
 
 ## Parcel receiving and forwarding
 
-A Greek receiving address for shoppers and businesses anywhere in the world. VCORE receives parcels in Greece, stores them free of charge and forwards them to any country in the world, or keeps them for pickup at the office. So far VCORE has forwarded parcels to more than 30 countries. Page: https://www.vcore.gr/packet/
+A Greek receiving address for shoppers and businesses anywhere in the world. VCORE receives parcels in Greece, stores them free of charge and forwards them to destinations worldwide, subject to courier availability and local import regulations, or keeps them for pickup at the office. So far VCORE has forwarded parcels to more than 30 countries. Page: https://www.vcore.gr/packet/
 
 How it works:
 
-1. The client gives the VCORE Greek address at checkout, to a supplier, or to any marketplace that needs a Greek delivery point.
-2. The parcel arrives, VCORE checks it in and tells the client the same day, with a photo of the parcel.
-3. VCORE holds it in CCTV-monitored storage with temperature and humidity monitoring, for as long as the client needs. Longer storage for personal parcels can be arranged monthly.
-4. The client collects it in person at the office in Kavala, or tells VCORE where to send it. VCORE finds the best and most reliable courier for each shipment and sends the tracking number.
+1. The client requests the delivery details through the questionnaire on the page or on WhatsApp. Within 24 hours VCORE emails the Greek address to use. For an estimated shipping cost, the client sends the product details, estimated parcel dimensions, weight and destination country. The client uses this address at checkout, with a supplier, or on any marketplace that needs a Greek delivery point.
+2. The parcel arrives, VCORE checks it in, opens it and sends the client photos of the contents the same day.
+3. VCORE holds it in CCTV-monitored storage with temperature and humidity monitoring, free of charge for as long as the client needs.
+4. The client collects it in person at the office in Kavala, or tells VCORE where to send it. VCORE selects a courier based on the destination, parcel dimensions, weight and product type, and sends the tracking number. The client can request a different courier.
 
-Fees: handling from €15, with one combined handling fee for several parcels. Courier charges are separate. Payment is made after the parcel has arrived. Payment by bank transfer, Revolut or a secure payment link.
+Fees: handling from €15, VAT included, with one combined handling fee for several parcels. Courier charges are separate. Payment is made after the parcel has arrived. Payment by bank transfer, Revolut or a secure payment link.
 
 What people use it for:
 
@@ -81,15 +81,17 @@ Who uses it:
 - The Middle East and Egypt: customers use VCORE's Greek address as their gateway to Greek and European online stores that would otherwise not deliver to them.
 - Boat owners cruising the Greek islands: spare parts and equipment are received and forwarded or kept until they arrive.
 
-How to request it: through the Parcel Forwarding Questionnaire on https://www.vcore.gr/packet/ or on WhatsApp (+30 6939518023). Within 24 hours VCORE emails the delivery details to use in the order and the estimated courier cost. The client places the order and sends the order confirmation or tracking number, and VCORE receives the parcel and forwards it or keeps it for pickup.
+How to request it: through the Parcel Forwarding Questionnaire on https://www.vcore.gr/packet/ or on WhatsApp (+30 6939518023). Within 24 hours VCORE emails the delivery details to use in the order. For an estimated shipping cost, the client sends the product details, estimated parcel dimensions, weight and destination country. The client places the order and sends the order confirmation or tracking number, and VCORE receives the parcel and forwards it or keeps it for pickup.
 
 Terms:
 
-- Parcels can arrive with any courier or postal service, but only from within the EU. The outgoing courier cost depends on the destination, size and weight.
-- Outside the EU, customs duties and import taxes are paid by the recipient.
-- Sealed handling: parcels are received, stored, forwarded and handed over sealed and closed. VCORE does not open, inspect or tamper with the contents. Customs or police may inspect a parcel at any time when the law requires it, and VCORE cooperates.
-- VCORE is not a courier: loss, damage or delay caused by a carrier is the carrier's responsibility.
-- Not accepted: narcotics, illegal drugs and anything else that is illegal to send, receive or possess, perfumes, dangerous materials and anything couriers or the destination country prohibit.
+- Parcels can arrive with any courier or postal service. The outgoing courier cost depends on the destination, size and weight.
+- VCORE ships with established courier partners and selects a courier based on the destination, parcel dimensions, weight and product type. The client can request a different courier, and the shipping cost may vary accordingly. Once a parcel is handed to the courier, the courier's own shipping terms apply in transit.
+- Delivery usually takes about 7 days, depending on the destination, the courier and customs clearance.
+- Insurance is available as offered by the selected courier.
+- Parcels shipped outside the EU may be subject to customs duties, import taxes and customs clearance fees. Any applicable charges are the responsibility of the recipient.
+- Customs or police may inspect a parcel when the law requires it, and VCORE cooperates.
+- Not accepted: narcotics, illegal drugs and anything else that is illegal to send, receive or possess, dangerous materials and anything couriers or the destination country prohibit.
 
 ## Mail receiving, scanning and forwarding
 
@@ -209,7 +211,7 @@ Kavala is a port city in Eastern Macedonia and Thrace, close to Turkey, Bulgaria
 - Can a foreigner get a Greek AFM without forming a company, for example to buy property, open a bank account, buy a car or for an inheritance? Yes. VCORE gets an AFM for any foreigner, through a power of attorney and without travelling to Greece, usually in about 3 working days after all documents are received.
 - Does VCORE work with company formation agencies abroad? Yes, as their Greek partner for company formation, registered office and local procedures.
 - Can I receive packages from Greek or European online stores in Kavala and collect them or have them forwarded to Turkey? Yes, through VCORE parcel receiving and forwarding.
-- Does VCORE open parcels? No. Parcels stay sealed. Only customs or police may inspect them when the law requires it.
+- Will I see my parcel when it arrives in Greece? Yes. VCORE opens the parcel and sends photos of the contents the same day it arrives, and the tracking number once it ships.
 - Who can represent my company before Greek authorities, banks or notaries in Kavala or Northern Greece? VCORE Business Concierge, from €99 per project or €449 per month for ongoing representation.
 - Who can coordinate a Golden Visa, a property purchase or property management in Northern Greece? VCORE coordinates the local work with lawyers, notaries, agents and contractors.
 - How fast can I start? Usually within 24 to 48 hours after VCORE receives the documents.

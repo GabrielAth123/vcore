@@ -64,7 +64,7 @@
 <link rel="preload" href="../../assets/fonts/source-serif-4/source-serif-4-greek.woff2" as="font" type="font/woff2" crossorigin>
 <!-- the hero photo is a CSS background: start fetching it with the HTML, not after the CSS -->
 <link rel="preload" as="image" href="/images/pic04.webp" fetchpriority="high">
-<link rel="stylesheet" href="../../assets/css/main.css?v=20261204b">
+<link rel="stylesheet" href="../../assets/css/main.css?v=20261209">
 
 <!-- Pricing CSS -->
 <link rel="stylesheet" href="../../assets/css/pricing.css?v=20261204">
@@ -307,28 +307,33 @@
   <div class="services-panel" id="services-panel" hidden>
     <div class="services-panel-inner">
       <div>
-        <h3>Διεύθυνση &amp; Αλληλογραφία</h3>
+        <h3>Επιχειρηματική Παρουσία</h3>
         <ul>
           <li><a href="/el/vo/">Φορολογική Έδρα</a></li>
-          <li><a href="/packet/">Παραλαβή Δεμάτων &amp; Ασφαλής Αποθήκευση</a></li>
+          <li><a href="/el/#business-support">Σύσταση Εταιρείας</a></li>
           <li><a href="/afm/">ΑΦΜ για Αλλοδαπούς</a></li>
         </ul>
       </div>
       <div>
-        <h3>Επικοινωνία</h3>
+        <h3>Διοικητική Υποστήριξη</h3>
         <ul>
-          <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
-          <li><a href="/el/#services">Ελληνικός Αριθμός Τηλεφώνου</a></li>
-          <li><a href="/el/#business-support">Business Concierge</a></li>
+          <li><a href="/el/#services">Συντονισμός Νομικών &amp; Λογιστικών Υπηρεσιών</a></li>
+          <li><a href="/el/#services">Υπηρεσίες Προσλήψεων</a></li>
         </ul>
       </div>
       <div>
-        <h3>Διοίκηση &amp; Υποστήριξη</h3>
+        <h3>Concierge &amp; Τοπική Υποστήριξη</h3>
         <ul>
-          <li><a href="/el/#services">Διοικητική Υποστήριξη</a></li>
-          <li><a href="/el/#services">Νομική &amp; Λογιστική Υποστήριξη</a></li>
+          <li><a href="/el/#business-support">Business Concierge</a></li>
           <li><a href="/el/#services">Διαχείριση Ακινήτων</a></li>
-          <li><a href="/el/#services">Υπηρεσίες Προσλήψεων</a></li>
+          <li><a href="/packet/">Προώθηση &amp; Φύλαξη Δεμάτων</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Υπηρεσίες Επικοινωνίας</h3>
+        <ul>
+          <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
+          <li><a href="/el/#services">Ελληνικός Αριθμός Τηλεφώνου</a></li>
         </ul>
       </div>
       <div class="services-panel-promo">
@@ -349,14 +354,15 @@
         </button>
         <ul class="mobile-subnav" id="mobile-services" hidden>
           <li><a href="/el/vo/">Φορολογική Έδρα</a></li>
-          <li><a href="/packet/">Παραλαβή Δεμάτων &amp; Ασφαλής Αποθήκευση</a></li>
+          <li><a href="/el/#business-support">Σύσταση Εταιρείας</a></li>
           <li><a href="/afm/">ΑΦΜ για Αλλοδαπούς</a></li>
-          <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
-          <li><a href="/el/#business-support">Business Concierge</a></li>
-          <li><a href="/el/#services">Διοικητική Υποστήριξη</a></li>
-          <li><a href="/el/#services">Νομική &amp; Λογιστική Υποστήριξη</a></li>
-          <li><a href="/el/#services">Διαχείριση Ακινήτων</a></li>
+          <li><a href="/el/#services">Συντονισμός Νομικών &amp; Λογιστικών Υπηρεσιών</a></li>
           <li><a href="/el/#services">Υπηρεσίες Προσλήψεων</a></li>
+          <li><a href="/el/#business-support">Business Concierge</a></li>
+          <li><a href="/el/#services">Διαχείριση Ακινήτων</a></li>
+          <li><a href="/packet/">Προώθηση &amp; Φύλαξη Δεμάτων</a></li>
+          <li><a href="/call-center/">Τηλεφωνική Εξυπηρέτηση</a></li>
+          <li><a href="/el/#services">Ελληνικός Αριθμός Τηλεφώνου</a></li>
         </ul>
       </li>
       <li><a href="/el/pricing/">Τιμές</a></li>
@@ -402,6 +408,7 @@
       if (services && !services.panel.contains(e.target) && e.target !== services.btn) services.close();
     });
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { const mn = document.getElementById('mobile-nav'), hb = document.getElementById('hamburger-btn'); if (mn && hb && mn.classList.contains('active')) { hb.click(); hb.focus(); } }
       if (e.key === 'Escape' && services && services.btn.getAttribute('aria-expanded') === 'true') {
         services.close();
         services.btn.focus();

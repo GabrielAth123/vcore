@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css?v=20261125">
 
  <!-- Main CSS -->
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261204b">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261209">
   <link rel="stylesheet" href="../assets/css/splitting.css?v=20260928">
   
   <!-- Structured Data - JSON-LD -->
@@ -281,28 +281,33 @@
 					<div class="services-panel" id="services-panel" hidden>
 						<div class="services-panel-inner">
 							<div>
-								<h3>Адреса та пошта</h3>
+								<h3>Присутність бізнесу</h3>
 								<ul>
 									<li><a href="/vo/">Адреса віртуального офісу</a></li>
-									<li><a href="/packet/">Прийом і зберігання посилок</a></li>
+									<li><a href="/uk/#business-support">Реєстрація компанії</a></li>
 									<li><a href="/afm/">Грецький податковий номер (AFM)</a></li>
 								</ul>
 							</div>
 							<div>
-								<h3>Зв'язок</h3>
+								<h3>Адміністративна підтримка</h3>
 								<ul>
-									<li><a href="/call-center/">Обробка дзвінків</a></li>
-									<li><a href="/uk/#services">Грецький номер телефону</a></li>
-									<li><a href="/uk/#business-support">Бізнес-консьєрж</a></li>
+									<li><a href="/uk/#services">Координація юридичних та бухгалтерських послуг</a></li>
+									<li><a href="/uk/#services">Послуги з підбору персоналу</a></li>
 								</ul>
 							</div>
 							<div>
-								<h3>Адміністрування та підтримка</h3>
+								<h3>Консьєрж та місцева підтримка</h3>
 								<ul>
-									<li><a href="/uk/#services">Адміністративна підтримка</a></li>
-									<li><a href="/uk/#services">Юридична та фінансова підтримка</a></li>
+									<li><a href="/uk/#business-support">Бізнес-консьєрж</a></li>
 									<li><a href="/uk/#services">Управління нерухомістю</a></li>
-									<li><a href="/uk/#services">Послуги з підбору персоналу</a></li>
+									<li><a href="/packet/">Пересилання та зберігання посилок</a></li>
+								</ul>
+							</div>
+							<div>
+								<h3>Послуги зв’язку</h3>
+								<ul>
+									<li><a href="/call-center/">Обробка дзвінків</a></li>
+									<li><a href="/uk/#services">Грецький номер телефону</a></li>
 								</ul>
 							</div>
 							<div class="services-panel-promo">
@@ -323,14 +328,15 @@
 								</button>
 								<ul class="mobile-subnav" id="mobile-services" hidden>
 									<li><a href="/vo/">Адреса віртуального офісу</a></li>
-									<li><a href="/packet/">Прийом і зберігання посилок</a></li>
+									<li><a href="/uk/#business-support">Реєстрація компанії</a></li>
 									<li><a href="/afm/">Грецький податковий номер (AFM)</a></li>
-									<li><a href="/call-center/">Обробка дзвінків</a></li>
-									<li><a href="/uk/#business-support">Бізнес-консьєрж</a></li>
-									<li><a href="/uk/#services">Адміністративна підтримка</a></li>
-									<li><a href="/uk/#services">Юридична та фінансова підтримка</a></li>
-									<li><a href="/uk/#services">Управління нерухомістю</a></li>
+									<li><a href="/uk/#services">Координація юридичних та бухгалтерських послуг</a></li>
 									<li><a href="/uk/#services">Послуги з підбору персоналу</a></li>
+									<li><a href="/uk/#business-support">Бізнес-консьєрж</a></li>
+									<li><a href="/uk/#services">Управління нерухомістю</a></li>
+									<li><a href="/packet/">Пересилання та зберігання посилок</a></li>
+									<li><a href="/call-center/">Обробка дзвінків</a></li>
+									<li><a href="/uk/#services">Грецький номер телефону</a></li>
 								</ul>
 							</li>
 							<li><a href="/pricing/">Ціни</a></li>
@@ -376,6 +382,7 @@
         if (services && !services.panel.contains(e.target) && e.target !== services.btn) services.close();
       });
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { const mn = document.getElementById('mobile-nav'), hb = document.getElementById('hamburger-btn'); if (mn && hb && mn.classList.contains('active')) { hb.click(); hb.focus(); } }
         if (e.key === 'Escape' && services && services.btn.getAttribute('aria-expanded') === 'true') {
           services.close();
           services.btn.focus();
@@ -439,12 +446,12 @@
 
     <a href="https://www.google.com/maps/search/?api=1&amp;query=VCORE+Business+Services&amp;query_place_id=ChIJd5RCSM27rhQRWSZYne8Qyc8"
        target="_blank" rel="noopener noreferrer"
-       aria-label="5.0 із 5 за 43 відгуками Google. Прочитайте наші відгуки в Google."
+       aria-label="5.0 із 5 за 45 відгуками Google. Прочитайте наші відгуки в Google."
        class="hero-rating">
       <span class="hero-rating-row">
         <span class="hero-rating-stars" aria-hidden="true">★★★★★</span>
         <strong class="hero-rating-score">5.0/5</strong>
-        <span>43 відгуки Google</span>
+        <span>45 відгуків Google</span>
       </span>
       <span class="hero-rating-place">Кавала, Греція</span>
     </a>
@@ -984,7 +991,7 @@
              style="height: 20px;" alt="Google">
         <div class="review-badge-text">
             <span class="review-badge-rating">5.0 <span style="color:#FBBC04;">★★★★★</span></span>
-            <span class="review-badge-count">43 відгуки</span>
+            <span class="review-badge-count">45 відгуків</span>
         </div>
     </a>
 

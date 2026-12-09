@@ -60,7 +60,7 @@
   <link rel="stylesheet" href="assets/fontawesome/css/all.min.css?v=20261125">
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="assets/css/main.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261209">
 
   <link rel="stylesheet" href="assets/css/splitting.css?v=20260928">
 
@@ -274,28 +274,33 @@
     <div class="services-panel" id="services-panel" hidden>
       <div class="services-panel-inner">
         <div>
-          <h3>Address &amp; Mail</h3>
+          <h3>Business Presence</h3>
           <ul>
             <li><a href="/vo/">Virtual Office Address</a></li>
-            <li><a href="/packet/">Parcel Receiving &amp; Storage</a></li>
+            <li><a href="/#business-support">Company Formation</a></li>
             <li><a href="/afm/">Greek Tax Number (AFM)</a></li>
           </ul>
         </div>
         <div>
-          <h3>Communication</h3>
+          <h3>Administrative Support</h3>
           <ul>
-            <li><a href="/call-center/">Call Handling</a></li>
-            <li><a href="/#services">Greek Phone Number</a></li>
-            <li><a href="/#business-support">Business Concierge</a></li>
+            <li><a href="/#services">Legal &amp; Accounting Coordination</a></li>
+            <li><a href="/#services">Recruitment Services</a></li>
           </ul>
         </div>
         <div>
-          <h3>Administration &amp; Support</h3>
+          <h3>Concierge &amp; Local Support</h3>
           <ul>
-            <li><a href="/#services">Administrative Support</a></li>
-            <li><a href="/#services">Legal &amp; Financial Support</a></li>
+            <li><a href="/#business-support">Business Concierge</a></li>
             <li><a href="/#services">Property Management</a></li>
-            <li><a href="/#services">Recruitment Services</a></li>
+            <li><a href="/packet/">Parcel Forwarding &amp; Storage</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Communication Services</h3>
+          <ul>
+            <li><a href="/call-center/">Call Handling</a></li>
+            <li><a href="/#services">Greek Phone Number</a></li>
           </ul>
         </div>
         <div class="services-panel-promo">
@@ -316,14 +321,15 @@
           </button>
           <ul class="mobile-subnav" id="mobile-services" hidden>
             <li><a href="/vo/">Virtual Office Address</a></li>
-            <li><a href="/packet/">Parcel Receiving &amp; Storage</a></li>
+            <li><a href="/#business-support">Company Formation</a></li>
             <li><a href="/afm/">Greek Tax Number (AFM)</a></li>
-            <li><a href="/call-center/">Call Handling</a></li>
-            <li><a href="/#business-support">Business Concierge</a></li>
-            <li><a href="/#services">Administrative Support</a></li>
-            <li><a href="/#services">Legal &amp; Financial Support</a></li>
-            <li><a href="/#services">Property Management</a></li>
+            <li><a href="/#services">Legal &amp; Accounting Coordination</a></li>
             <li><a href="/#services">Recruitment Services</a></li>
+            <li><a href="/#business-support">Business Concierge</a></li>
+            <li><a href="/#services">Property Management</a></li>
+            <li><a href="/packet/">Parcel Forwarding &amp; Storage</a></li>
+            <li><a href="/call-center/">Call Handling</a></li>
+            <li><a href="/#services">Greek Phone Number</a></li>
           </ul>
         </li>
         <li><a href="/pricing/">Prices</a></li>
@@ -369,6 +375,7 @@
         if (services && !services.panel.contains(e.target) && e.target !== services.btn) services.close();
       });
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { const mn = document.getElementById('mobile-nav'), hb = document.getElementById('hamburger-btn'); if (mn && hb && mn.classList.contains('active')) { hb.click(); hb.focus(); } }
         if (e.key === 'Escape' && services && services.btn.getAttribute('aria-expanded') === 'true') {
           services.close();
           services.btn.focus();
@@ -411,7 +418,7 @@
   
   <div id="policies-en" lang="en" class="policies-tab-content active">
     <h1 class="policies-main-title">Privacy Policies</h1>
-    <p class="policies-date">LAST UPDATED: JUNE 2026</p>
+    <p class="policies-date">LAST UPDATED: 9 DECEMBER 2026</p>
     
     <div class="policies-section-block">
     <h2>1. Data Controller</h2>
@@ -481,7 +488,7 @@
   
 <div id="policies-el" lang="el" class="policies-tab-content">
   <h1 class="policies-main-title">Πολιτική Απορρήτου</h1>
-  <p class="policies-date">ΤΕΛΕΥΤΑΙΑ ΕΝΗΜΕΡΩΣΗ: ΙΟΥΝΙΟΣ 2026</p>
+  <p class="policies-date">ΤΕΛΕΥΤΑΙΑ ΕΝΗΜΕΡΩΣΗ: 9 ΔΕΚΕΜΒΡΙΟΥ 2026</p>
 
   <div class="policies-section-block">
     <h2>1. Υπεύθυνος Επεξεργασίας</h2>
@@ -557,7 +564,7 @@
 
 <div id="policies-tr" lang="tr" class="policies-tab-content">
   <h1 class="policies-main-title">Gizlilik Politikası</h1>
-  <p class="policies-date">SON GÜNCELLEME: HAZİRAN 2026</p>
+  <p class="policies-date">SON GÜNCELLEME: 9 ARALIK 2026</p>
 
   <div class="policies-section-block">
     <h2>1. Veri Sorumlusu</h2>
@@ -648,7 +655,7 @@
 <div id="policies-uk" lang="uk" class="policies-tab-content">
  k" class="policies-tab-content">
   <h1 class="policies-main-title">Політика конфіденційності</h1>
-  <p class="policies-date">ОСТАННЄ ОНОВЛЕННЯ: ЧЕРВЕНЬ 2026</p>
+  <p class="policies-date">ОСТАННЄ ОНОВЛЕННЯ: 9 ГРУДНЯ 2026</p>
 
   <div class="policies-section-block">
     <h2>1. Контролер даних</h2>
@@ -732,7 +739,7 @@
 
   <div id="policies-zh" lang="zh" class="policies-tab-content">
   <h1 class="policies-main-title">隐私政策</h1>
-  <p class="policies-date">最后更新：2026年6月</p>
+  <p class="policies-date">最后更新：2026年12月9日</p>
 
   <div class="policies-section-block">
     <h2>1. 数据控制者</h2>
