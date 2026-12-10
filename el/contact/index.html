@@ -511,6 +511,7 @@
           </header>
 
        <form id="contact-form" class="contact-form" novalidate>
+    <noscript><p style="grid-column: span 2; margin: 0 0 1rem;">Για να στείλετε τη φόρμα, ενεργοποιήστε τη JavaScript ή γράψτε μας στο contact@vcore.gr.</p><style>#contact-form button[type=submit]{display:none}</style></noscript>
 
     <div class="form-group">
       <label for="name">Ονοματεπώνυμο</label>
@@ -736,8 +737,14 @@ href="/assets/css/vendor/owl.theme.default.min.css?v=20260928">
   const submitBtn = form.querySelector('.btn-accent');
 
 
+  // status message timers: cleared on every new attempt, so an old one cannot hide a newer message
+  let statusTimers = [];
+  const statusLater = (fn, ms) => statusTimers.push(setTimeout(fn, ms));
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    statusTimers.forEach(clearTimeout);
+    statusTimers = [];
 
     // ─── ΕΛΕΓΧΟΣ ΓΙΑ ΤΟ GDPR CHECKBOX ──────────────────────
     const gdprCheckbox = document.getElementById('gdpr-acceptance');
@@ -749,9 +756,9 @@ href="/assets/css/vendor/owl.theme.default.min.css?v=20260928">
       status.style.color = "#ffffff";
       
       // Σβήνει το μήνυμα λάθους μετά από 4 δευτερόλεπτα
-      setTimeout(() => {
+      statusLater(() => {
         status.classList.remove('show');
-        setTimeout(() => { status.className = 'form-status'; }, 500);
+        statusLater(() => { status.className = 'form-status'; }, 500);
       }, 4000);
       
       return; // Σταματάει την αποστολή της φόρμας εδώ!
@@ -792,16 +799,16 @@ href="/assets/css/vendor/owl.theme.default.min.css?v=20260928">
         status.textContent = "Το μήνυμα στάλθηκε επιτυχώς! Θα επικοινωνήσουμε μαζί σας εντός 24 ωρών.";
         if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'contact' });
         form.reset();
-        setTimeout(() => {
+        statusLater(() => {
           status.classList.remove('show');
-          setTimeout(() => { status.className = 'form-status'; }, 500);
+          statusLater(() => { status.className = 'form-status'; }, 500);
         }, 6000);
       } else {
         status.className = 'form-status error show';
         status.textContent = "Σφάλμα διακομιστή. Παρακαλούμε δοκιμάστε ξανά ή επικοινωνήστε μαζί μας στο contact@vcore.gr";
-        setTimeout(() => {
+        statusLater(() => {
           status.classList.remove('show');
-          setTimeout(() => { status.className = 'form-status'; }, 500);
+          statusLater(() => { status.className = 'form-status'; }, 500);
         }, 8000);
       }
 
@@ -809,9 +816,9 @@ href="/assets/css/vendor/owl.theme.default.min.css?v=20260928">
       console.error("Error:", err);
       status.className = 'form-status error show';
       status.textContent = "Σφάλμα δικτύου. Παρακαλούμε ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.";
-      setTimeout(() => {
+      statusLater(() => {
         status.classList.remove('show');
-        setTimeout(() => { status.className = 'form-status'; }, 500);
+        statusLater(() => { status.className = 'form-status'; }, 500);
       }, 8000);
     } finally {
       if (submitBtn) {

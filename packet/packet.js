@@ -362,8 +362,19 @@
   })();
 
   if (form && toast) {
+    form.addEventListener("reset", function () {
+      var oldDone = document.getElementById("formSuccess");
+      if (oldDone) oldDone.hidden = true;
+    });
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
+
+      /* a field filled only with spaces counts as empty */
+      form.querySelectorAll("input[required]:not([type=checkbox]):not([type=radio])").forEach(function (el) {
+        el.value = el.value.trim();
+      });
+      var oldDone = document.getElementById("formSuccess");
+      if (oldDone) oldDone.hidden = true;
 
       if (!form.reportValidity()) {
         return;
@@ -568,7 +579,7 @@
   }
   form.addEventListener('input',function(){setTimeout(update,0);});
   form.addEventListener('change',function(){setTimeout(update,0);});
-  steps.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); var s=sections[+a.dataset.step]; if(!s) return; label.classList.remove('is-open'); mbtn.setAttribute('aria-expanded','false'); s.scrollIntoView({behavior:'smooth',block:'start'}); var f=s.querySelector('input:not([type=hidden]),select,textarea'); if(f) setTimeout(function(){f.focus({preventScroll:true});},500);});});
+  steps.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); var s=sections[+a.dataset.step]; if(!s) return; label.classList.remove('is-open'); mbtn.setAttribute('aria-expanded','false'); s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}); var f=s.querySelector('input:not([type=hidden]),select,textarea'); if(f) setTimeout(function(){f.focus({preventScroll:true});},500);});});
   if('IntersectionObserver' in window){
     var cur=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=sections.indexOf(en.target); steps.forEach(function(a,j){a.classList.toggle('is-current',j===i);});}});},{rootMargin:'-40% 0px -55% 0px'});
     sections.forEach(function(s){cur.observe(s);});

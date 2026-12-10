@@ -1052,6 +1052,7 @@ section:has(.questionnaire-card) { background: linear-gradient(180deg, var(--col
 /* ---------- FAQ: category cards + closed <details> (all text stays in the HTML; .faq-item from main.css) ---------- */
 .nx-faq{background:#fffdf9;color:var(--color-primary)}
 .nx-faq .pk-kicker{color:var(--color-primary)}
+.nx-faq .pk-eyebrow{color:var(--color-accent-deep)}
 .nx-faq__group h3.nx-faq__title{font-family:var(--font-heading);font-size:1.45rem;font-weight:500;margin:0 0 4px;padding-bottom:10px;border-bottom:2px solid var(--color-gold);color:var(--color-primary)}
 .nx-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:2.2rem 0 2.6rem}
 .nx-cat{display:flex;align-items:center;gap:16px;padding:16px 20px;background:#fff;border:1px solid rgba(169,153,133,.45);border-radius:14px;color:var(--color-primary);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
